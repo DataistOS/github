@@ -1,0 +1,58 @@
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# Build Outputs & Temporary Files
+# ==========================================
+dist/
+build/
+*.log
+.env
+.venv/
+env/
+
+# ==========================================
+# Go Specific
+# ==========================================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# ==========================================
+# Python Specific
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.tox/
+.nox/
+.eggs/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# ==========================================
+# Flutter / Dart Specific
+# ==========================================
+.dart_tool/
+.packages
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies

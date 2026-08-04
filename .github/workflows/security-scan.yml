@@ -1,0 +1,51 @@
+name: Security & Vulnerability Scan
+
+# ==============================================================================
+# TRIGGERS
+# ==============================================================================
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  schedule:
+    # Runs automatically every Monday at 00:00 UTC to catch newly discovered vulnerabilities
+    - cron: '0 0 * * 1'
+
+# ==============================================================================
+# PERMISSIONS
+# ==============================================================================
+permissions:
+  contents: read
+  security-events: write # Required to upload security scan results to GitHub
+
+# ==============================================================================
+# JOBS
+# ==============================================================================
+jobs:
+  codeql-analysis:
+    name: CodeQL Security Analysis
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Analyzes source code across supported languages (Go, Python, etc.)
+        language: [ 'go', 'python' ]
+
+    steps:
+      # Step 1: Checkout repository source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Initialize the CodeQL analysis tool
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      # Step 3: Perform automated static code analysis
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"

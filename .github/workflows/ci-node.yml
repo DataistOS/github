@@ -1,0 +1,47 @@
+name: Node.js CI
+
+# ==============================================================================
+# TRIGGERS
+# ==============================================================================
+on:
+  pull_request:
+    branches: [ "main", "master", "develop" ]
+  push:
+    branches: [ "main", "master", "develop" ]
+
+# ==============================================================================
+# JOBS
+# ==============================================================================
+jobs:
+  build:
+    name: Lint, Test, and Build
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        # Defines the Node.js versions to test against
+        node-version: [18.x, 20.x]
+
+    steps:
+      # Step 1: Checkout repository source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup specified Node.js environment with caching enabled
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      # Step 3: Install project dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 4: Run code linter / style checks
+      - name: Run Linters
+        run: npm run lint --if-present
+
+      # Step 5: Execute automated test suite
+      - name: Run Unit Tests
+        run: npm test
